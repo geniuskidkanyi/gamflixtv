@@ -23,8 +23,22 @@
   </head>
 
   <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+    <main>
+      <%= render "layouts/menu" %>
       <%= yield %>
     </main>
+    <%= javascript_include_tag "jquery-3.6.0.min" %>
+    <%= javascript_include_tag "asyncloader.min" %>
+    <%= javascript_include_tag "bootstrap.min" %>
+    <%= javascript_include_tag "carousel" %>
+    <%= javascript_include_tag "jquery.waypoints.min" %>
+    <%= javascript_include_tag "jquery.counterup.min" %>
+    <%= javascript_include_tag "popper.min" %>
+    <%= javascript_include_tag "swiper-bundle.min" %>
+    <%= javascript_include_tag "isotope.pkgd.min" %>
+    <%= javascript_include_tag "jquery.magnific-popup.min" %>
+    <%= javascript_include_tag "slick.min" %>
+    <%= javascript_include_tag "streamlab-core" %>
+    <%= javascript_include_tag "script" %>
   </body>
 </html>

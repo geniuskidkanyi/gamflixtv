@@ -7,6 +7,8 @@ require 'capistrano/rails'
 require 'capistrano/passenger'
 require 'capistrano/rbenv'
 
+set :rbenv_type, :user
+set :rbenv_ruby, '3.3.4'
 # Load the SCM plugin appropriate to your project:
 #
 # require "capistrano/scm/hg"

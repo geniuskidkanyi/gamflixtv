@@ -82,7 +82,7 @@ production:
   primary: &primary_production
     <<: *default
     database: gamflix_production
-    username: gamflix
+    username: deploy
     password: <%= ENV["GAMFLIX_DATABASE_PASSWORD"] %>
   cache:
     <<: *primary_production

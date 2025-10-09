@@ -63,7 +63,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-
+gem "stringio", "3.1.6"
 gem "devise", "~> 4.9"
 group :development do
   gem "capistrano", "~> 3.11"

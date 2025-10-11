@@ -66,7 +66,7 @@ Import css
 Moz Selection
 ================================================*/
 :root {
-    --primary-color: #e50916;
+    --primary-color: #FF3131;
     --primarydark-color: #b81d24;
     --black-color: #221f1f;
     --dark-color: #161616;
@@ -2336,7 +2336,7 @@ header#gen-header .gen-bottom-header .navbar .navbar-brand {
 }
 
 header#gen-header .gen-bottom-header .navbar .navbar-brand img {
-    height: 50px;
+    height: 70px;
 }
 
 /*===== Header Navbar Bar =====*/

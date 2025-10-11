@@ -8,3 +8,22 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+
+ .flex {
+   display: flex;
+ }
+.flex-col {
+    flex-direction: column;
+}
+.w-full {
+    width: 100%;
+}
+
+.block {
+    display: block;
+}
+
+input[type="button"], [type="reset"], [type="submit"] {
+    width: 100% !important;
+}

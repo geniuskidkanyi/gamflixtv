@@ -13,9 +13,9 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="text-center">
-                        <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { name: "pms_login", id: "pms_login" }) do |f| %>
+                        <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { id: "pms_login" }) do |f| %>
                             <h4>Sign In</h4>
-                            
+                             <%= render "users/shared/error_messages", resource: resource %>
                             <p class="login-username">
                                 <%= f.label :email, "Username or Email Address" %>
                                 <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input", size: "20" %>
@@ -47,9 +47,3 @@
         </div>
     </section>
     <!-- Log-in  -->
-
-    <!-- Back-to-Top start -->
-    <div id="back-to-top">
-        <a class="top" id="top" href="#top"> <i class="ion-ios-arrow-up"></i> </a>
-    </div>
-    <!-- Back-to-Top end -->

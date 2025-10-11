@@ -1,29 +1,62 @@
-<h2>Sign up</h2>
+<!--=========== Loader =============-->
+<div id="gen-loading">
+    <div id="gen-loading-center">
+        <%= image_tag "GAMFLIXX-TV-LOGO.png", alt: "loading" %>
+    </div>
+</div>
+<!--=========== Loader =============-->
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+<!-- Sign-up  -->
+<section class="position-relative pb-0">
+    <div class="gen-login-page-background" style="background-image: url('<%= asset_path('background/Gamflix-landing-page-background.jpg') %>');"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="text-center">
+                    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { id: "pms_login" }) do |f| %>
+                        <h4>Sign Up</h4>
+                        <%= render "users/shared/error_messages", resource: resource %>
+                        <p class="first-name-last-name">
+                            <%= f.label :first_name, "First Name" %>
+                            <%= f.text_field :first_name, autofocus: true, autocomplete: "name", class: "input", size: "20", required: true %>
+                        </p>
+                        <p class="first-name-last-name">
+                            <%= f.label :last_name, "Last Name" %>
+                            <%= f.text_field :last_name, autocomplete: "name", class: "input", size: "20", required: true %>
+                        </p>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+                        <p class="phone-number">
+                            <%= f.label :phone_number, "Phone Number" %>
+                            <%= f.telephone_field :phone_number, autocomplete: "tel", class: "input", size: "20", required: true %>
+                        </p>
 
-  <div class="field">
-    <%= f.label :password %>
-    <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-  </div>
+                        <p class="login-username">
+                            <%= f.label :email, "Email Address" %>
+                            <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input", size: "20", required: true %>
+                        </p>
+                        
+                        <p class="login-password">
+                            <%= f.label :password, "Password" %>
+                            <% if @minimum_password_length %>
+                                <small class="text-muted d-block mb-1">(<%= @minimum_password_length %> characters minimum)</small>
+                            <% end %>
+                            <%= f.password_field :password, autocomplete: "new-password", class: "input", size: "20", required: true %>
+                        </p>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
+                        <p class="login-password">
+                            <%= f.label :password_confirmation, "Confirm Password" %>
+                            <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input", size: "20", required: true %>
+                        </p>
+                        
+                        <p class="login-submit">
+                            <%= f.submit "Sign Up", class: "button button-primary w-full block", id: "wp-submit" %>
+                        </p>
 
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "users/shared/links" %>
+                        <%= render "users/shared/links" %>
+                    <% end %>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Sign-up  -->

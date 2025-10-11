@@ -27,3 +27,20 @@
 input[type="button"], [type="reset"], [type="submit"] {
     width: 100% !important;
 }
+
+.notification-banner {
+  position: fixed;
+  top: 20px;
+  right: -400px;
+  width: 100%;
+  max-width: 400px;
+  z-index: 9999;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  opacity: 0;
+  transition: right 0.5s cubic-bezier(.68,-0.55,.27,1.55), opacity 0.3s;
+}
+
+.notification-banner.show-notification {
+  right: 20px;
+  opacity: 1;
+}

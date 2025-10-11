@@ -25,7 +25,9 @@
   <body>
     <main>
       <%= render "layouts/menu" %>
+      <%= render 'layouts/notification' %>
       <%= yield %>
+      <%= render "layouts/footer" %>
     </main>
     <%= javascript_include_tag "jquery-3.6.0.min" %>
     <%= javascript_include_tag "asyncloader.min" %>

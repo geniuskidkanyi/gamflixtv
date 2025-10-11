@@ -1,0 +1,18 @@
+<% flash.each do |type, message| %>
+  <% bs_type = case type.to_s
+    when 'notice' then 'success'
+    when 'alert' then 'danger'
+    else type.to_s
+  end %>
+  <div 
+    data-controller="notification"
+    data-notification-target="banner"
+    class="notification-banner alert alert-<%= bs_type %> alert-dismissible fade"
+    role="alert"
+  >
+    <%= message %>
+    <button type="button" class="close" data-action="notification#dismiss" data-bs-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+<% end %>

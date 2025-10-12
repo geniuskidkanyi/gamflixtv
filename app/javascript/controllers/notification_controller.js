@@ -7,19 +7,19 @@ export default class extends Controller {
     // Show notification with slide-in effect
     this.bannerTargets.forEach((el) => {
       setTimeout(() => {
-        el.classList.add("show-notification")
+        el.classList.add("show-notification", "show"); // Bootstrap's "show" for fade
       }, 100)
-    })
+    });
   }
 
   dismiss(event) {
     // Remove the notification with fade-out effect
-    const banner = event.currentTarget.closest(".notification-banner")
+    const banner = event.currentTarget.closest(".notification-banner");
     if (banner) {
-      banner.classList.remove("show-notification")
+      banner.classList.remove("show-notification", "show");
       setTimeout(() => {
-        banner.remove()
-      }, 500)
+        banner.remove();
+      }, 500);
     }
   }
 }

@@ -62,7 +62,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-gem "stringio", "3.1.6"
+gem "stringio", "3.1.7"
 gem "devise", "~> 4.9"
 gem "avo", ">= 3.2.1"
 gem "ed25519"

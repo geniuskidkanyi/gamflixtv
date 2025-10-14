@@ -64,6 +64,7 @@ group :test do
 end
 gem "stringio", "3.1.6"
 gem "devise", "~> 4.9"
+gem "avo", ">= 3.2.1"
 gem "ed25519"
 gem "bcrypt_pbkdf"
 group :development do

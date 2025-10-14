@@ -134,4 +134,24 @@ Design and Developed by: Gentechtree.com
            
         }
     });
+
+     document.querySelectorAll(".notification-banner").forEach(function(banner) {
+    // Show notification with slide-in/fade effect
+    setTimeout(function() {
+      banner.classList.add("show-notification", "show");
+    }, 100);
+
+    // Find the close button inside the banner
+    var closeBtn = banner.querySelector(".close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function(event) {
+        // Remove the notification with fade-out effect
+        banner.classList.remove("show-notification", "show");
+        setTimeout(function() {
+          banner.remove();
+        }, 500);
+      });
+    }
+  });
+  
 })(jQuery);

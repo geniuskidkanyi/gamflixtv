@@ -29,7 +29,7 @@ input[type="button"], [type="reset"], [type="submit"] {
 }
 
 .notification-banner {
-  position: fixed;
+  position: fixed !important;
   top: 20px;
   right: -400px;
   width: 100%;
@@ -42,5 +42,5 @@ input[type="button"], [type="reset"], [type="submit"] {
 
 .notification-banner.show-notification {
   right: 20px;
-  opacity: 1;
+  opacity: 1 !important;
 }

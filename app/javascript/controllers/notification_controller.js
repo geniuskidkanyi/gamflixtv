@@ -5,6 +5,7 @@ export default class extends Controller {
 
   connect() {
     // Show notification with slide-in effect
+    console.log("Notification controller connected");
     this.bannerTargets.forEach((el) => {
       setTimeout(() => {
         el.classList.add("show-notification", "show"); // Bootstrap's "show" for fade

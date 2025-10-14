@@ -67,6 +67,9 @@ gem "devise", "~> 4.9"
 gem "avo", ">= 3.2.1"
 gem "ed25519"
 gem "bcrypt_pbkdf"
+# Gemfile
+gem "aws-sdk-s3", "~> 1.185", require: false
+
 group :development do
   gem "capistrano", "~> 3.11"
   gem "capistrano-rails", "~> 1.4"

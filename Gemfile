@@ -68,7 +68,7 @@ gem "avo", ">= 3.2.1"
 gem "ed25519"
 gem "bcrypt_pbkdf"
 # Gemfile
-gem "aws-sdk-s3", "~> 1.185", require: false
+gem "aws-sdk-s3", "~> 1.200", require: false
 
 group :development do
   gem "capistrano", "~> 3.11"

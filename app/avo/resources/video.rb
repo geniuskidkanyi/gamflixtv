@@ -19,18 +19,17 @@ class Avo::Resources::Video < Avo::BaseResource
    def fields
     # ---------- ID / Meta ----------
     field :id, as: :id
-
+    field :title, as: :text
     # ---------- Video Details ----------
     panel name: "Video Details" do
-      field :title, as: :text
       field :description, as: :textarea
 
       # STI: stores "Movie" or "Episode" in the `type` column
       field :type, as: :select, options: [ "Movie", "Episode" ], name: "Content Type"
 
       field :run_time, as: :text, help: "Format like: '2h 12m' or '132 min'"
-      field :languages, as: :tags, name: "Languages", help: "Wollof, Mandinka, English, etc."
-      field :synopsis, as: :rich_text
+      field :languages, as: :tags, acts_as_taggable_on: :languages, multiple: true, name: "Languages", help: "Wollof, Mandinka, English, etc."
+      field :synopsis, as: :trix
     end
 
     # ---------- Playback & Episode Info ----------
@@ -50,6 +49,7 @@ class Avo::Resources::Video < Avo::BaseResource
     panel name: "Media" do
       # ActiveStorage attachments
       field :video_file, as: :file, help: "Upload the main video (Movie or Episode)"
+      field :trailer_file, as: :file, help: "Optional: upload a trailer video"
       field :poster_image, as: :file, help: "Main artwork / poster"
       field :thumbnail, as: :file, help: "Small thumbnail used in listings"
     end
@@ -59,8 +59,8 @@ class Avo::Resources::Video < Avo::BaseResource
     # ---------- Associations ----------
     panel name: "Associations" do
       field :user, as: :belongs_to, optional: true, help: "Primary creator/channel*"
-      field :directors, as: :tags, name: "Directors", help: "Director names"
-      field :actors, as: :tags, name: "Actors", help: "Actor names"
+      field :directors, as: :tags, acts_as_taggable_on: :directors, name: "Directors", help: "Director names"
+      field :actors, as: :tags, acts_as_taggable_on: :actors, name: "Actors", help: "Actor names"
       field :categories, as: :has_and_belongs_to_many, inverse_of: :videos
     end
 
@@ -74,11 +74,7 @@ class Avo::Resources::Video < Avo::BaseResource
     panel name: "Scheduling & Publishing" do
       # Show status - map integer values to readable labels
       field :published_mode, as: :select,
-            options: [
-              [ "Draft", 0 ],
-              [ "Published", 1 ],
-              [ "Scheduled", 2 ]
-            ],
+        enum: ::Video.published_modes,
             help: "Draft = not visible, Published = live, Scheduled = publish on released_at"
 
       field :released_at, as: :date_time, help: "When this goes live (used when Scheduled)"

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_09_021759) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_20_122118) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -119,6 +119,23 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_09_021759) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  create_table "video_views", force: :cascade do |t|
+    t.bigint "video_id", null: false
+    t.bigint "user_id"
+    t.string "viewer_token", null: false
+    t.integer "watched_seconds", null: false
+    t.decimal "watched_percent", precision: 5, scale: 2, null: false
+    t.date "view_date", null: false
+    t.string "user_agent"
+    t.string "ip_address"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_video_views_on_user_id"
+    t.index ["video_id", "viewer_token", "view_date"], name: "index_video_views_unique_per_viewer_per_day", unique: true
+    t.index ["video_id"], name: "index_video_views_on_video_id"
+    t.index ["view_date"], name: "index_video_views_on_view_date"
+  end
+
   create_table "videos", force: :cascade do |t|
     t.string "title"
     t.text "description"
@@ -134,6 +151,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_09_021759) do
     t.integer "tv_show_season_number"
     t.integer "tv_show_episode_number"
     t.boolean "featured"
+    t.integer "duration_seconds", comment: "Video duration in seconds"
+    t.integer "view_count", default: 0, null: false
     t.index ["tv_show_id"], name: "index_videos_on_tv_show_id"
     t.index ["user_id"], name: "index_videos_on_user_id"
   end
@@ -141,6 +160,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_09_021759) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "taggings", "tags"
+  add_foreign_key "video_views", "users"
+  add_foreign_key "video_views", "videos"
   add_foreign_key "videos", "tv_shows"
   add_foreign_key "videos", "users"
 end

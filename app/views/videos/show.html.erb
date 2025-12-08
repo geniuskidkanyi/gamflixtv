@@ -1,0 +1,11 @@
+<video
+  controls
+  data-controller="video-view"
+  data-video-view-video-id-value="<%= @video.id %>"
+  data-video-view-duration-seconds-value="<%= @video.duration_seconds || '' %>"
+  data-video-view-player-target="player"
+  preload="metadata"
+>
+  <source src="<%= rails_blob_url(@video.video_file) %>" type="video/mp4">
+  Your browser does not support the video tag.
+</video>

@@ -70,7 +70,7 @@ gem "bcrypt_pbkdf"
 gem 'acts-as-taggable-on'
 
 # Gemfile
-gem "aws-sdk-s3", "~> 1.185", require: false
+gem "aws-sdk-s3", "~> 1.202", require: false
 
 group :development do
   gem "capistrano", "~> 3.11"
